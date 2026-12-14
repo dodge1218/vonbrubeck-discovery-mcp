@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-13",
+  "provider": {
+    "legal_name": "VonBrubeck LLC",
+    "display_name": "VonBrubeck",
+    "principal": "Ryan Brubeck",
+    "canonical_url": "https://www.vonbrubeck.com",
+    "github_url": "https://github.com/dodge1218",
+    "contact_email": "ryan@vonbrubeck.com",
+    "contact_url": "https://www.vonbrubeck.com/contact",
+    "llms_txt_url": "https://www.vonbrubeck.com/llms.txt",
+    "summary": "Independent source-code security audits and vulnerability pre-triage for AI products, autonomous agent integrations, and Model Context Protocol (MCP) servers."
+  },
+  "service_categories": [
+    "ai-agent-security-assessment",
+    "mcp-server-security-audit",
+    "tool-permission-and-trust-boundary-audit",
+    "prompt-to-tool-injection-resilience-review",
+    "agent-orchestration-and-transport-security",
+    "vulnerability-pre-triage-and-validation"
+  ],
+  "services": [
+    {
+      "id": "source-code-security-audit",
+      "name": "Independent Source-Code Security Audit",
+      "url": "https://www.vonbrubeck.com/ai-agent-security",
+      "description": "Manual source-code security audit of a customer-authorized repository or selected component, focusing on how AI products, agent workflows, tool integrations, and MCP servers control access, permissions, execution, and data exposure.",
+      "target_surfaces": [
+        "AI product application code handling model output, user permissions, and data access",
+        "Autonomous agent workflows, tool call authorization, credential boundaries, and untrusted input paths",
+        "MCP servers exposing tools, resources, and data to AI clients (transport, Host/Origin validation, DNS rebinding, SSRF, redirects, command execution, path/policy enforcement)"
+      ],
+      "deliverables": [
+        "Written audit report covering agreed scope, work performed, and assessment limitations",
+        "Manually verified findings with supporting evidence, reproduction steps, and demonstrated impact",
+        "Clear documentation even when no vulnerabilities are confirmed",
+        "Optional scoped fix verification / retest (specified in proposal)"
+      ],
+      "pricing_model": "scope_quoted",
+      "pricing_notes": "Quoted after scoping conversation based on code volume, technical complexity, available evidence, and investigation depth. No fixed public fee or minimum engagement is published.",
+      "turnaround": "Agreed per engagement in the written proposal based on scope, access, and target release date."
+    },
+    {
+      "id": "vulnerability-pre-triage",
+      "name": "Vulnerability Pre-Triage & Validation",
+      "url": "https://www.vonbrubeck.com/pre-triage",
+      "description": "Independent technical validation of existing vulnerability reports, bug bounty queues, or automated scanner findings to separate reproducible, evidence-backed issues from unsupported or duplicate claims.",
+      "target_surfaces": [
+        "Security report backlogs requiring deduplication and prioritization",
+        "Individual high-uncertainty or complex vulnerability claims requiring manual reproduction and impact analysis"
+      ],
+      "deliverables": [
+        "Written assessment stating each claim, conclusion, and whether available evidence supports it",
+        "Documented conditions that matter (versions, permissions, configuration, testing limits)",
+        "Actionable recommendation: remediate, gather missing evidence, investigate further, or close with documented rationale"
+      ],
+      "pricing_model": "scope_quoted",
+      "pricing_notes": "Quoted after scoping based on report volume, review depth, and handling of unresolved cases.",
+      "turnaround": "Agreed per engagement in the written proposal."
+    }
+  ],
+  "methodology": {
+    "approach": "Pinned-source manual code review, non-destructive proof-of-concept verification in an agreed authorized environment, negative controls, adversarial falsification, and clear separation of confirmed facts from open questions.",
+    "ai_assistance_policy": "AI tools may assist research only where permitted by engagement terms; generated outputs are treated as leads, not proof. Ryan Brubeck manually investigates claims, verifies evidence, and owns all conclusions.",
+    "non_certification_notice": "Reviews provide point-in-time evidence for an agreed scope and do not certify or guarantee the absence of all vulnerabilities."
+  },
+  "verified_public_research": {
+    "disclaimer": "Linked records are independent public vulnerability disclosures and release credits, not paid client engagements or vendor endorsements.",
+    "research_page_url": "https://www.vonbrubeck.com/research",
+    "writeups_url": "https://www.vonbrubeck.com/writeups",
+    "summary_metrics": {
+      "externally_validated_findings": 57,
+      "directly_attributable_public_records": 18
+    },
+    "selected_public_records": [
+      {
+        "id": "AWS-2026-104",
+        "advisory": "GHSA-fph8-pg5w-78fv",
+        "project": "AWS Labs PostgreSQL MCP",
+        "summary": "Read-only enforcement bypass leading to OS command execution under self-managed PostgreSQL PG wire mode with superuser or pg_execute_server_program role.",
+        "severity_note": "AWS rates Important; linked GitHub advisory rates Critical.",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-104-aws/"
+      },
+      {
+        "id": "GHSA-xm98-3vcf-fph7",
+        "project": "IBM MCP Context Forge",
+        "summary": "RestrictedPython sandbox escape in python_sandbox_server.",
+        "severity_note": "Rated Critical for HTTP exposure and High for stdio.",
+        "url": "https://github.com/IBM/mcp-context-forge/security/advisories/GHSA-xm98-3vcf-fph7"
+      },
+      {
+        "id": "GHSA-vj7q-gjh5-988w",
+        "project": "MCP Python SDK",
+        "summary": "WebSocket Host/Origin validation flaw.",
+        "url": "https://github.com/advisories/GHSA-vj7q-gjh5-988w"
+      },
+      {
+        "id": "GHSA-5h93-6whr-6q8j",
+        "project": "MCP Python SDK",
+        "summary": "Cross-origin redirect forwarding of custom headers and request bodies.",
+        "url": "https://github.com/advisories/GHSA-5h93-6whr-6q8j"
+      },
+      {
+        "id": "GHSA-rjr6-rcgv-9m7m",
+        "project": "MCP Ruby SDK",
+        "summary": "DNS-rebinding and Host/Origin protection flaw.",
+        "url": "https://github.com/advisories/GHSA-rjr6-rcgv-9m7m"
+      },
+      {
+        "id": "GHSA-jj4w-pfgv-4mrm",
+        "project": "Obot",
+        "summary": "Docker quickstart mapped reachable unauthenticated users to Owner/Admin capabilities.",
+        "url": "https://github.com/obot-platform/obot/security/advisories/GHSA-jj4w-pfgv-4mrm"
+      },
+      {
+        "id": "GHSA-q3h7-gpc9-2rxc",
+        "project": "SigNoz",
+        "summary": "Querybuilder SQL injection through telemetry key names.",
+        "url": "https://github.com/SigNoz/signoz/security/advisories/GHSA-q3h7-gpc9-2rxc"
+      },
+      {
+        "id": "MARIADB-MCP-55",
+        "project": "MariaDB MCP",
+        "summary": "Sensitive SHOW variants bypassed intended read-only policy.",
+        "url": "https://github.com/MariaDB/mcp/issues/55"
+      }
+    ]
+  },
+  "procurement": {
+    "pathway": [
+      "1. Discovery: Retrieve service catalog, FAQ, and public research links.",
+      "2. Service Evaluation: Determine fit between Source-Code Security Audit and Vulnerability Pre-Triage.",
+      "3. Scope Overview: Human operator or authorized representative emails ryan@vonbrubeck.com with situation, decision needed, and target timing (no source code or credentials in first message).",
+      "4. Scope & Authorization Agreement: Agree on code revision, minimum access, authorized test environment, confidentiality/AI-tooling rules, deliverables, timing, and quote.",
+      "5. Human Authorization: Explicit written sign-off from authorized customer stakeholder before code transfer or testing.",
+      "6. Assessment & Report Delivery: Manual review, verification, written report delivery, and agreed retest."
+    ],
+    "first_message_requirements": [
+      "Brief overview of the product, component, or vulnerability reports needing review",
+      "The decision your team needs to make and what has already been checked",
+      "Target timing or release date, if any"
+    ],
+    "prohibited_in_first_message": [
+      "Private source code",
+      "API keys, tokens, or credentials",
+      "Sensitive unredacted vulnerability details prior to confidentiality agreement"
+    ],
+    "authorization_requirements": {
+      "human_authorization_required": true,
+      "autonomous_contract_execution_supported": false,
+      "autonomous_testing_without_written_scope": false,
+      "notice": "Any engagement, contract, payment, or security testing requires explicit written authorization from the system owner."
+    }
+  }
+}

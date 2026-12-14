@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.vonbrubeck/security-discovery",
+  "description": "Read-only cybersecurity service discovery and scoping-brief helper for VonBrubeck LLC (AI agent, tool-boundary, and MCP server security audits). Requires no credentials and performs no autonomous contracts or testing.",
+  "status": "draft-pending-approval",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/dodge1218/vonbrubeck-discovery-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.vonbrubeck.com/mcp"
+    }
+  ],
+  "notes_for_deployment": [
+    "DO NOT PUBLISH until (1) https://www.vonbrubeck.com/mcp read-only Streamable HTTP endpoint or npm/PyPI package is actually deployed and live, and (2) DNS TXT verification for com.vonbrubeck is configured for mcp-publisher.",
+    "Publishing unclaimed package names or dead endpoints violates supply-chain hygiene (slopsquatting risk)."
+  ]
+}
