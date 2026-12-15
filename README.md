@@ -1,6 +1,12 @@
 # VonBrubeck MCP Discovery Server
 
-Zero-dependency Python 3 read-only MCP discovery server.
+[![mcptry](https://mcptry.com/badge/io.github.dodge1218/vonbrubeck-discovery-mcp)](https://mcptry.com/servers/io.github.dodge1218/vonbrubeck-discovery-mcp)
+
+Zero-dependency Python 3 read-only MCP discovery server for [VonBrubeck LLC](https://www.vonbrubeck.com/services/mcp-security).
+
+- **Live Remote MCP (Streamable HTTP):** `https://www.vonbrubeck.com/mcp`
+- **Live Read-Only A2A v1.0 (JSON-RPC):** `https://www.vonbrubeck.com/a2a`
+- **Agent Card:** `https://www.vonbrubeck.com/.well-known/agent-card.json`
 
 ## Run over HTTP
 ```bash
